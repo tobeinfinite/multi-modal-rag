@@ -1,0 +1,43 @@
+# 多模态RAG配置
+
+text:
+  chunk_size: 512
+  chunk_overlap: 64
+  embedding_model: "text-embedding-3-small"
+  embedding_dim: 1536
+
+image:
+  embedding_model: "clip-vit-base-patch32"
+  embedding_dim: 512
+  ocr_engine: "easyocr"
+  max_image_size: 1024
+
+knowledge_graph:
+  ner_model: "bert-base-chinese"
+  relation_extraction_model: "rebel-large"
+  graph_db: "neo4j"
+  neo4j_uri: "bolt://localhost:7687"
+  neo4j_user: "neo4j"
+  neo4j_password: "password"
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.5
+  reranker: "cross-encoder"
+
+fusion:
+  strategy: "weighted"  # weighted | concat | cross_attention
+  text_weight: 0.4
+  image_weight: 0.3
+  kg_weight: 0.3
+
+generation:
+  model: "gpt-4o"
+  max_tokens: 2048
+  temperature: 0.7
+
+vector_db:
+  backend: "chroma"  # chroma | milvus | faiss
+  persist_dir: "./data/vector_db"
+
+device: "mps"  # cuda | cpu | mps

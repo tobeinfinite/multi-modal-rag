@@ -1,0 +1,31 @@
+# Core
+torch>=2.0
+transformers>=4.40
+sentence-transformers>=2.7
+
+# Text
+langchain>=0.2
+tiktoken
+
+# Image
+Pillow
+easyocr
+open-clip-torch
+
+# Knowledge Graph
+neo4j
+spacy
+
+# Vector DB
+chromadb
+faiss-cpu
+
+# Generation
+openai
+anthropic
+
+# Utils
+pyyaml
+tqdm
+numpy
+pandas
